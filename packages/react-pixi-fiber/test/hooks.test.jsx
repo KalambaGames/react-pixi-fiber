@@ -305,4 +305,22 @@ describe("usePixiApp outside of Stage", () => {
     );
     error.mockRestore();
   });
+
+  it("throws an invariant violation when the context holds undefined", () => {
+    const TestComponent = () => {
+      usePixiApp();
+
+      return null;
+    };
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+
+    expect(() =>
+      renderer.create(
+        <AppContext.Provider value={undefined}>
+          <TestComponent />
+        </AppContext.Provider>
+      )
+    ).toThrow(expect.objectContaining({ name: "Invariant Violation" }));
+    error.mockRestore();
+  });
 });
