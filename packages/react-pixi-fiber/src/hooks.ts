@@ -7,7 +7,7 @@ import type { PixiApplication } from "./types";
 export function usePixiApp(): PixiApplication {
   const app = useContext(AppContext);
 
-  invariant(app !== null, "No PIXI.Application is available here. You can only access it in children of <Stage />");
+  invariant(app != null, "No PIXI.Application is available here. You can only access it in children of <Stage />");
 
   return app;
 }
