@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 This project adheres to [Semantic Versioning](http://semver.org/). From 3.0.0 on, [Changesets](https://github.com/changesets/changesets) writes the entries from `.changeset/` at release; the entries up to 2.x follow [Keep a Changelog](http://keepachangelog.com/).
 
+## 3.1.2
+
+### Patch Changes
+
+- [#437](https://github.com/KalambaGames/react-pixi-fiber/pull/437) [`b2fbbb9`](https://github.com/KalambaGames/react-pixi-fiber/commit/b2fbbb99354c35ccf997ae27f1541dee0a382531) Thanks [@michalochman](https://github.com/michalochman)! - `usePixiApp` throws when the app context holds `undefined`, as it already does for `null`. Before, `<AppProvider app={undefined}>` from plain JavaScript got through: the hook returned `undefined`, and the caller failed later with an unrelated `TypeError`. For example, `usePixiTicker` failed when it read `ticker`.
+
 ## 3.1.1
 
 ### Patch Changes
