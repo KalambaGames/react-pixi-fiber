@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 This project adheres to [Semantic Versioning](http://semver.org/). From 3.0.0 on, [Changesets](https://github.com/changesets/changesets) writes the entries from `.changeset/` at release; the entries up to 2.x follow [Keep a Changelog](http://keepachangelog.com/).
 
+## 3.1.3
+
+### Patch Changes
+
+- [#440](https://github.com/KalambaGames/react-pixi-fiber/pull/440) [`c643108`](https://github.com/KalambaGames/react-pixi-fiber/commit/c643108907f0f11c54daa39dc774ce8b8d9035cc) Thanks [@michalochman](https://github.com/michalochman)! - The warning about a change to a constructor-only prop also tells what to do when the value did not change: keep it in a constant or `useMemo`. An inline array or object, for example `pipes={[pipe]}` on `<View3D>`, is a new value each time the parent renders. Before, the warning named only a new `key`, which creates the object again.
+
 ## 3.1.2
 
 ### Patch Changes

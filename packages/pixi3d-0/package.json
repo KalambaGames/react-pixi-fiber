@@ -1,6 +1,6 @@
 {
   "name": "@react-pixi-fiber/pixi3d-0",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "PixiJS 3D adapter for react-pixi-fiber",
   "type": "module",
   "main": "./dist/es/pixi3d-0.production.min.js",
