@@ -74,7 +74,7 @@ export function setValueForProperty(
         warned.add(propName);
         warning(
           false,
-          "`<%s />` reads `%s` only in its constructor. Give the element a new `key` to change it.%s",
+          "`<%s />` reads `%s` only in its constructor. Give the element a new `key` to change it. If the value did not change, keep it in a constant or `useMemo`.%s",
           type,
           propName,
           getStackAddendum()
@@ -91,7 +91,7 @@ export function setValueForProperty(
       names.delete(propName);
       warning(
         false,
-        "`<%s />` reads `%s` only in its constructor. Give the element a new `key` to change it.%s",
+        "`<%s />` reads `%s` only in its constructor. Give the element a new `key` to change it. If the value did not change, keep it in a constant or `useMemo`.%s",
         type,
         propName,
         getStackAddendum()
