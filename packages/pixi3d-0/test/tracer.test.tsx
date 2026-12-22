@@ -34,7 +34,7 @@ describe("pixi3d0", () => {
 
     const imported = await import("pixi.js");
     expect(container).toBeInstanceOf(imported.Container);
-    expect(imported.VERSION).toBe("8.23.0");
+    expect(imported.VERSION).toBe("8.24.0");
 
     unmount(root);
     expect(view.destroyed).toBe(true);

@@ -78,7 +78,7 @@
     "@types/react": "18.3.32",
     "@types/react-dom": "18.3.7",
     "@types/react-test-renderer": "18.3.2",
-    "pixi.js": "8.23.0",
+    "pixi.js": "8.24.0",
     "react": "18.3.1",
     "react-dom": "18.3.1",
     "react-pixi-fiber": "workspace:*",

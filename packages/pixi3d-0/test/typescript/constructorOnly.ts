@@ -15,8 +15,9 @@ export const ambientLight: Same<
   ConstructorOnly<PIXI3D.AmbientLight, PIXI3D.AmbientLightOptions>,
   Listed<"AmbientLight">
 > = true;
+// The options omit `renderPipeId`, and the adapter lists it to stop a write to the instance.
 export const batchedMesh: Same<
-  ConstructorOnly<PIXI3D.BatchedMesh3D, PIXI3D.BatchedMesh3DOptions>,
+  ConstructorOnly<PIXI3D.BatchedMesh3D, PIXI3D.BatchedMesh3DOptions> | "renderPipeId",
   Listed<"BatchedMesh3D">
 > = true;
 export const camera: Same<ConstructorOnly<PIXI3D.Camera3D, PIXI3D.Camera3DOptions>, Listed<"Camera3D">> = true;

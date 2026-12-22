@@ -5,7 +5,7 @@
   "type": "module",
   "dependencies": {
     "@esotericsoftware/spine-pixi-v8": "4.3.13",
-    "@pixi/3d": "0.1.0",
+    "@pixi/3d": "0.2.1",
     "@pixi/layout": "3.2.1",
     "@pixi/sound": "6.0.1",
     "@pixi/tilemap": "5.0.2",
@@ -22,7 +22,7 @@
     "pixi-filters": "6.1.5",
     "pixi-stats": "5.1.7",
     "pixi-viewport": "6.0.3",
-    "pixi.js": "8.23.0",
+    "pixi.js": "8.24.0",
     "playground-shell": "workspace:*",
     "react": "19.3.1",
     "react-dom": "19.3.1",

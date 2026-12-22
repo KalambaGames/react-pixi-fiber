@@ -136,6 +136,19 @@ describe("View3D", () => {
     core.unmount(root);
   });
 
+  it("passes pipes to the constructor", () => {
+    const pipe = { attach: vi.fn(), draw: () => {}, hasDraws: () => false, id: "x", modes: PIXI3D.DrawModeBit.SHADED };
+    const mesh = createRef<PIXI3D.Mesh3D>();
+    render(
+      <View3D pipes={[pipe]}>
+        <Mesh3D ref={mesh} renderPipeId="x" />
+      </View3D>,
+      root
+    );
+    // The view hands a node to the pipe that its `renderPipeId` names.
+    expect(pipe.attach.mock.calls).toEqual([[mesh.current]]);
+  });
+
   it("warns when composite changes", async () => {
     vi.resetModules();
     const core = await import("react-pixi-fiber");
