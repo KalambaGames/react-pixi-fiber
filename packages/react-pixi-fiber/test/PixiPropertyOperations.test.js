@@ -339,6 +339,8 @@ describe("PixiPropertyOperations", () => {
       setValueForProperty("Noise", filter, "seed", 3, strict);
       const warnings = error.mock.calls.filter(c => /reads `seed` only in its constructor/.test(String(c[0])));
       expect(warnings).toHaveLength(__DEV__ ? 1 : 0);
+      // An inline array or object is a change too, and a new `key` is the wrong fix for it.
+      if (__DEV__) expect(warnings[0][0]).toContain("keep it in a constant or `useMemo`");
     });
 
     describe("constructorOnly", () => {
@@ -377,6 +379,8 @@ describe("PixiPropertyOperations", () => {
         setValueForProperty("Shape", instance, "geometry", {}, strict);
         const warnings = error.mock.calls.filter(c => /reads `geometry` only in its constructor/.test(String(c[0])));
         expect(warnings).toHaveLength(__DEV__ ? 1 : 0);
+        // An inline array or object is a change too, and a new `key` is the wrong fix for it.
+        if (__DEV__) expect(warnings[0][0]).toContain("keep it in a constant or `useMemo`");
       });
 
       it("warns under StrictMode about a change that an applyProps passes on", () => {
