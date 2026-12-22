@@ -19,18 +19,28 @@ import { constructorOptions, guardCamera, setActive, viewBehavior, watchVisible 
 // The options of each class that the instance cannot take after construction: it has no member of that name, or only
 // a read-only one. A type test checks each list against the typings of `@pixi/3d`.
 export const CONSTRUCTOR_ONLY = {
-  AmbientLight: [],
-  BatchedMesh3D: ["instanceData", "size"],
-  Camera3D: [],
-  Container3D: [],
-  DirectionalLight: [],
-  Mesh3D: ["skeleton"],
-  Model3D: ["autoPlay", "autoUpdate", "castShadow", "receiveShadow", "scene", "source"],
-  ParticleContainer3D: ["alphaCutoff", "alphaMode", "billboard", "capacity", "extraBits", "space", "texture"],
-  PointLight: [],
-  SpotLight: [],
-  Sprite3D: [],
-  View3D: ["composite", "graph"],
+  AmbientLight: ["renderPipeId"],
+  // `renderPipeId` is not an option: the constructor always sets the mesh pipe. A later write makes the view throw.
+  BatchedMesh3D: ["instanceData", "renderPipeId", "size"],
+  Camera3D: ["renderPipeId"],
+  Container3D: ["renderPipeId"],
+  DirectionalLight: ["renderPipeId"],
+  Mesh3D: ["renderPipeId", "skeleton"],
+  Model3D: ["autoPlay", "autoUpdate", "castShadow", "receiveShadow", "renderPipeId", "scene", "source"],
+  ParticleContainer3D: [
+    "alphaCutoff",
+    "alphaMode",
+    "billboard",
+    "capacity",
+    "extraBits",
+    "renderPipeId",
+    "space",
+    "texture",
+  ],
+  PointLight: ["renderPipeId"],
+  SpotLight: ["renderPipeId"],
+  Sprite3D: ["renderPipeId"],
+  View3D: ["composite", "graph", "pipes"],
 } as const;
 
 // The size setters measure against the texture, `pixelSize` or geometry, so the adapter writes them last, as the

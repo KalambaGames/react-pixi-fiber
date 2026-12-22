@@ -141,7 +141,7 @@ configure({ react: react18(), pixi: pixi8(), pixi3d: pixi3d0() });
 
 | Adapter | Supports |
 | --- | --- |
-| [`@react-pixi-fiber/pixi3d-0`](https://www.npmjs.com/package/@react-pixi-fiber/pixi3d-0) | `@pixi/3d` ^0.1.0 with `pixi.js` ^8.23.0 |
+| [`@react-pixi-fiber/pixi3d-0`](https://www.npmjs.com/package/@react-pixi-fiber/pixi3d-0) | `@pixi/3d` ^0.2.0 with `pixi.js` ^8.24.0 |
 
 The PixiJS 3D adapter is an ES module only. It has no CommonJS build.
 
@@ -149,7 +149,7 @@ Each adapter's README lists the features it supports and what changes when you m
 
 ### Which adapters do I need
 
-Read the major version of `react` in your `package.json` for the React adapter (`"react": "^18.3.1"` needs `@react-pixi-fiber/react-18`). Read the major version of `pixi.js` for the PixiJS adapter (`"pixi.js": "^7.4.3"` needs `@react-pixi-fiber/pixi-7`). Read the major version of `@pixi/3d` the same way for the PixiJS 3D adapter: `"@pixi/3d": "^0.1.0"` needs `pixi3d-0`.
+Read the major version of `react` in your `package.json` for the React adapter (`"react": "^18.3.1"` needs `@react-pixi-fiber/react-18`). Read the major version of `pixi.js` for the PixiJS adapter (`"pixi.js": "^7.4.3"` needs `@react-pixi-fiber/pixi-7`). Read the major version of `@pixi/3d` the same way for the PixiJS 3D adapter: `"@pixi/3d": "^0.2.0"` needs `pixi3d-0`.
 
 ### Compatibility matrix
 

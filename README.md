@@ -36,7 +36,7 @@ To upgrade from 2.x, read [Migrating to 3.0.0](./packages/react-pixi-fiber/READM
 | [`packages/pixi-6`](./packages/pixi-6) | `@react-pixi-fiber/pixi-6`, the PixiJS 6 adapter | `pixi.js` ^6.0.0, `react-pixi-fiber` ^3.0.0 |
 | [`packages/pixi-7`](./packages/pixi-7) | `@react-pixi-fiber/pixi-7`, the PixiJS 7 adapter | `pixi.js` ^7.2.0, `react-pixi-fiber` ^3.0.0 |
 | [`packages/pixi-8`](./packages/pixi-8) | `@react-pixi-fiber/pixi-8`, the PixiJS 8 adapter | `pixi.js` ^8.9.0, `react-pixi-fiber` ^3.0.0 |
-| [`packages/pixi3d-0`](./packages/pixi3d-0) | `@react-pixi-fiber/pixi3d-0`, the PixiJS 3D adapter | `@pixi/3d` ^0.1.0, `pixi.js` ^8.23.0, `react-pixi-fiber` ^3.0.0 |
+| [`packages/pixi3d-0`](./packages/pixi3d-0) | `@react-pixi-fiber/pixi3d-0`, the PixiJS 3D adapter | `@pixi/3d` ^0.2.0, `pixi.js` ^8.24.0, `react-pixi-fiber` ^3.1.0 |
 | [`packages/react-17`](./packages/react-17) | `@react-pixi-fiber/react-17`, the React 17 adapter, bundles `react-reconciler` 0.26.2 | `react` ^17.0.2, `react-pixi-fiber` ^3.0.0 |
 | [`packages/react-18`](./packages/react-18) | `@react-pixi-fiber/react-18`, the React 18 adapter, bundles `react-reconciler` 0.29.2 | `react` ^18.3.1, `react-pixi-fiber` ^3.0.0 |
 | [`packages/react-19`](./packages/react-19) | `@react-pixi-fiber/react-19`, the React 19 adapter, bundles `react-reconciler` 0.34.0 | `react` ^19.3.0, `react-pixi-fiber` ^3.0.0 |

@@ -2,9 +2,9 @@
 
 [![npm](https://img.shields.io/npm/v/@react-pixi-fiber/pixi3d-0.svg)](https://npmjs.com/package/@react-pixi-fiber/pixi3d-0)
 
-PixiJS 3D adapter for [react-pixi-fiber](https://github.com/KalambaGames/react-pixi-fiber). It tells `react-pixi-fiber` how to create the classes of [`@pixi/3d`](https://www.npmjs.com/package/@pixi/3d) 0.1 for 12 tags and 2 camera controller tags. It also tells how to write the vector props of a 3D node.
+PixiJS 3D adapter for [react-pixi-fiber](https://github.com/KalambaGames/react-pixi-fiber). It tells `react-pixi-fiber` how to create the classes of [`@pixi/3d`](https://www.npmjs.com/package/@pixi/3d) 0.2 for 12 tags and 2 camera controller tags. It also tells how to write the vector props of a 3D node.
 
-Install it next to `react-pixi-fiber`, `@pixi/3d` 0.1.x, `pixi.js` 8.23 or newer, and the React adapter and the [PixiJS 8 adapter](../pixi-8/README.md). Then configure once in the app entry, before the first render:
+Install it next to `react-pixi-fiber`, `@pixi/3d` 0.2.x, `pixi.js` 8.24 or newer, and the React adapter and the [PixiJS 8 adapter](../pixi-8/README.md). Then configure once in the app entry, before the first render:
 
 ```js
 import { configure } from "react-pixi-fiber";
@@ -68,7 +68,11 @@ The constructor of a class reads some props only at creation. A change after mou
 | `Mesh3D` | `skeleton` |
 | `Model3D` | `autoPlay`, `autoUpdate`, `castShadow`, `receiveShadow`, `scene`, `source` |
 | `ParticleContainer3D` | `alphaCutoff`, `alphaMode`, `billboard`, `capacity`, `extraBits`, `space`, `texture` |
-| `View3D` | `composite`, `graph` |
+| `View3D` | `composite`, `graph`, `pipes` |
+
+`renderPipeId` is also constructor-only, on every 3D node tag except `BatchedMesh3D`, whose constructor has no such option.
+
+Keep the `pipes` list in a constant or a `useMemo` value. The core compares props by identity, so an inline list, as in `<View3D pipes={[pipe]}>`, is a change when the parent renders again, and warns.
 
 `View3D` takes no `camera` prop and no `root` prop. The children of the element are the scene. A `camera` or `root` prop warns one time in development, and the adapter ignores it.
 

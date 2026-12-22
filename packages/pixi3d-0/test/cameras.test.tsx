@@ -42,22 +42,22 @@ describe("cameras", () => {
     expect(view.current!.camera.fov).toBe(40);
   });
 
-  it("sets jitter in place and restores it", () => {
+  it.each(["jitter", "viewOffset"] as const)("sets %s in place and restores it", prop => {
     const ref = createRef<PIXI3D.Camera3D>();
-    const show = (jitter?: [number, number]) =>
+    const show = (value?: [number, number]) =>
       render(
         <View3D>
-          <Camera3D ref={ref} jitter={jitter} />
+          <Camera3D ref={ref} {...{ [prop]: value }} />
         </View3D>,
         root
       );
     show([0.25, -0.25]);
-    const { jitter } = ref.current!;
-    expect(jitter).toBeInstanceOf(PIXI.Point);
-    expect([jitter.x, jitter.y]).toEqual([0.25, -0.25]);
+    const point = ref.current![prop];
+    expect(point).toBeInstanceOf(PIXI.Point);
+    expect([point.x, point.y]).toEqual([0.25, -0.25]);
     show();
-    expect(ref.current!.jitter).toBe(jitter);
-    expect([jitter.x, jitter.y]).toEqual([0, 0]);
+    expect(ref.current![prop]).toBe(point);
+    expect([point.x, point.y]).toEqual([0, 0]);
   });
 
   it("takes the last of two direct cameras", () => {

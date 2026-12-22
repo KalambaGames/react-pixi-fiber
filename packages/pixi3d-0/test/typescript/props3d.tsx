@@ -5,7 +5,7 @@ import React from "react";
 import type { DisplayObjectProps, IsNode3D, PointProperties3D, Props } from "react-pixi-fiber";
 import { PIXIComponent, Sprite } from "react-pixi-fiber";
 
-import { Camera3D, Container3D, Mesh3D, Model3D, Sprite3D, View3D } from "../../src/index";
+import { BatchedMesh3D, Camera3D, Container3D, Mesh3D, Model3D, Sprite3D, View3D } from "../../src/index";
 
 type Equal<A, B> = (<G>() => G extends A ? 1 : 2) extends <G>() => G extends B ? 1 : 2 ? true : false;
 type Expect<T extends true> = T;
@@ -32,8 +32,12 @@ export type Unchanged = [
 ];
 
 // --- which props of a 3D node are points
+// `_origin` is an internal member that the typings of `@pixi/3d` declare public.
 export type PointKeys = Expect<
-  Equal<PointProperties3D<PIXI3D.Container3D>, "position" | "scale" | "rotation" | "angle" | "quaternion" | "origin">
+  Equal<
+    PointProperties3D<PIXI3D.Container3D>,
+    "position" | "scale" | "rotation" | "angle" | "quaternion" | "origin" | "_origin"
+  >
 >;
 
 // --- vectors
@@ -75,6 +79,20 @@ export const camera = <Camera3D position={[0, 1, 5]} fov={60} />;
 export const activeCamera = <Camera3D active position={[0, 1, 5]} />;
 // @ts-expect-error `active` is a boolean
 export const activeNumber = <Camera3D active={1} />;
+
+export const meshNumbers = <Mesh3D renderOrder={1} layers={2} />;
+// @ts-expect-error `renderOrder` takes a number
+export const meshRenderOrder = <Mesh3D renderOrder="1" />;
+// @ts-expect-error `layers` takes a number
+export const meshLayers = <Mesh3D layers="2" />;
+
+// --- the 2D points of a camera
+export const cameraPoints = <Camera3D jitter={[0.25, -0.25]} viewOffset={[0.5, 0]} />;
+export const cameraPointObjects = <Camera3D jitter={{ x: 0, y: 0 }} viewOffset="0.5,0" />;
+// @ts-expect-error `jitter` takes two coordinates
+export const cameraJitterThree = <Camera3D jitter={[1, 2, 3]} />;
+// @ts-expect-error `viewOffset` takes two coordinates
+export const cameraOffsetThree = <Camera3D viewOffset={[1, 2, 3]} />;
 
 // --- the view is a Display Object: two-coordinate points
 export const view = (
@@ -129,6 +147,19 @@ export const spriteAnchorThree = <Sprite3D anchor={[1, 2, 3]} />;
 // --- constructor-only props
 declare const source: PIXI3D.Scene3DSource;
 export const model = <Model3D source={source} autoPlay="Walk" />;
+export const containerPipe = <Container3D renderPipeId="grass" />;
+// @ts-expect-error `renderPipeId` takes a string
+export const containerPipeNumber = <Container3D renderPipeId={1} />;
+export const meshPipe = <Mesh3D renderPipeId="grass" />;
+// @ts-expect-error `renderPipeId` takes a string
+export const meshPipeNumber = <Mesh3D renderPipeId={1} />;
+export const batch = <BatchedMesh3D size={4} />;
+// @ts-expect-error a batch always draws through the mesh pipe
+export const batchPipe = <BatchedMesh3D size={4} renderPipeId="grass" />;
+declare const pipe: PIXI3D.DrawPipe;
+export const viewPipes = <View3D pipes={[pipe]} />;
+// @ts-expect-error `pipes` takes a list
+export const viewPipesOne = <View3D pipes={pipe} />;
 declare const node: PIXI3D.Container3D;
 // @ts-expect-error `root` is not a prop of `<View3D />`
 export const viewRoot = <View3D root={node} />;

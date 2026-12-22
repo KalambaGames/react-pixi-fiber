@@ -188,6 +188,92 @@ describe("node tags", () => {
     expect(ref.current!.source).toBe(a);
   });
 
+  it.each([
+    ["Container3D", Container3D],
+    ["Mesh3D", Mesh3D],
+  ] as const)("passes renderPipeId to the constructor of %s only", (_, Tag) => {
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+    // The view warns that it has no pipe with this id.
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+    const warnings = () =>
+      error.mock.calls.filter(c => /reads `renderPipeId` only in its constructor/.test(String(c[0])));
+    const ref = createRef<any>();
+    const show = (renderPipeId: string) =>
+      render(
+        <StrictMode>
+          <View3D>
+            <Tag ref={ref} renderPipeId={renderPipeId} />
+          </View3D>
+        </StrictMode>,
+        root
+      );
+    show("x");
+    expect(ref.current.renderPipeId).toBe("x");
+    expect(warnings()).toHaveLength(0);
+    show("y");
+    expect(ref.current.renderPipeId).toBe("x");
+    expect(warnings()).toHaveLength(__DEV__ ? 1 : 0);
+  });
+
+  it("keeps a batch on the mesh pipe", () => {
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+    const warnings = () =>
+      error.mock.calls.filter(c => /reads `renderPipeId` only in its constructor/.test(String(c[0])));
+    // The types reject the prop, so this is the JavaScript case.
+    const Batch = BatchedMesh3D as React.ComponentType<any>;
+    const ref = createRef<PIXI3D.BatchedMesh3D>();
+    const show = (renderPipeId: string) =>
+      render(
+        <StrictMode>
+          <View3D>
+            <Batch ref={ref} renderPipeId={renderPipeId} size={4} />
+          </View3D>
+        </StrictMode>,
+        root
+      );
+    show("x");
+    expect(ref.current!.renderPipeId).toBe("mesh");
+    show("y");
+    expect(ref.current!.renderPipeId).toBe("mesh");
+    expect(warnings()).toHaveLength(__DEV__ ? 1 : 0);
+  });
+
+  it("writes and restores renderOrder and layers", () => {
+    const fresh = new PIXI3D.Mesh3D();
+    const ref = createRef<PIXI3D.Mesh3D>();
+    const show = (props: { layers?: number; renderOrder?: number }) =>
+      render(
+        <View3D>
+          <Mesh3D ref={ref} {...props} />
+        </View3D>,
+        root
+      );
+    show({ layers: 2, renderOrder: 1 });
+    expect([ref.current!.layers, ref.current!.renderOrder]).toEqual([2, 1]);
+    show({});
+    expect([ref.current!.layers, ref.current!.renderOrder]).toEqual([fresh.layers, fresh.renderOrder]);
+  });
+
+  it.each(["layers", "renderOrder"] as const)("restores %s for a value that is not a number", prop => {
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+    const fresh = new PIXI3D.Mesh3D();
+    const ref = createRef<PIXI3D.Mesh3D>();
+    const show = (value: unknown) =>
+      render(
+        <StrictMode>
+          <View3D>
+            <Mesh3D ref={ref} {...{ [prop]: value }} />
+          </View3D>
+        </StrictMode>,
+        root
+      );
+    show(3);
+    show("nope");
+    expect(ref.current![prop]).toBe(fresh[prop]);
+    const warnings = error.mock.calls.filter(c => String(c[0]).includes(`Received \`nope\` for prop \`${prop}\``));
+    expect(warnings).toHaveLength(__DEV__ ? 1 : 0);
+  });
+
   it("passes the constructor-only props of a model", () => {
     const ref = createRef<PIXI3D.Model3D>();
     // A mesh casts a shadow by default, so `false` shows that the prop reached the built meshes.

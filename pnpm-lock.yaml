@@ -513,22 +513,22 @@ importers:
     dependencies:
       '@esotericsoftware/spine-pixi-v8':
         specifier: 4.3.13
-        version: 4.3.13(pixi.js@8.23.0)
+        version: 4.3.13(pixi.js@8.24.0)
       '@pixi/3d':
-        specifier: 0.1.0
-        version: 0.1.0(pixi.js@8.23.0)
+        specifier: 0.2.1
+        version: 0.2.1(pixi.js@8.24.0)
       '@pixi/layout':
         specifier: 3.2.1
-        version: 3.2.1(@types/react@19.3.3)(pixi.js@8.23.0)(react@19.3.1)(yoga-layout@3.2.1)
+        version: 3.2.1(@types/react@19.3.3)(pixi.js@8.24.0)(react@19.3.1)(yoga-layout@3.2.1)
       '@pixi/sound':
         specifier: 6.0.1
-        version: 6.0.1(pixi.js@8.23.0)
+        version: 6.0.1(pixi.js@8.24.0)
       '@pixi/tilemap':
         specifier: 5.0.2
-        version: 5.0.2(pixi.js@8.23.0)
+        version: 5.0.2(pixi.js@8.24.0)
       '@pixi/ui':
         specifier: 2.4.1
-        version: 2.4.1(pixi.js@8.23.0)
+        version: 2.4.1(pixi.js@8.24.0)
       '@react-pixi-fiber/pixi-8':
         specifier: workspace:*
         version: link:../../packages/pixi-8
@@ -558,16 +558,16 @@ importers:
         version: 14.6.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       pixi-filters:
         specifier: 6.1.5
-        version: 6.1.5(pixi.js@8.23.0)
+        version: 6.1.5(pixi.js@8.24.0)
       pixi-stats:
         specifier: 5.1.7
         version: 5.1.7
       pixi-viewport:
         specifier: 6.0.3
-        version: 6.0.3(pixi.js@8.23.0)
+        version: 6.0.3(pixi.js@8.24.0)
       pixi.js:
-        specifier: 8.23.0
-        version: 8.23.0
+        specifier: 8.24.0
+        version: 8.24.0
       playground-shell:
         specifier: workspace:*
         version: link:../playground-shell
@@ -829,8 +829,8 @@ importers:
         specifier: 18.3.2
         version: 18.3.2
       pixi.js:
-        specifier: 8.23.0
-        version: 8.23.0
+        specifier: 8.24.0
+        version: 8.24.0
       react:
         specifier: 18.3.1
         version: 18.3.1
@@ -847,8 +847,8 @@ importers:
   packages/pixi3d-0:
     devDependencies:
       '@pixi/3d':
-        specifier: 0.1.0
-        version: 0.1.0(pixi.js@8.23.0)
+        specifier: 0.2.1
+        version: 0.2.1(pixi.js@8.24.0)
       '@react-pixi-fiber/pixi-8':
         specifier: workspace:*
         version: link:../pixi-8
@@ -865,8 +865,8 @@ importers:
         specifier: 18.3.2
         version: 18.3.2
       pixi.js:
-        specifier: 8.23.0
-        version: 8.23.0
+        specifier: 8.24.0
+        version: 8.24.0
       react:
         specifier: 18.3.1
         version: 18.3.1
@@ -1604,10 +1604,10 @@ packages:
       '@pixi-spine/base': ^4.0.0
       '@pixi/core': ^7.0.0
 
-  '@pixi/3d@0.1.0':
-    resolution: {integrity: sha512-6mwC1nD4pDRix9QVl8aRDSHeMZtqb00vKiKb6U5cFeaYxZbwEnn9gXJphnk9udQKqf0jz2z8YUXaGudsACLaOQ==}
+  '@pixi/3d@0.2.1':
+    resolution: {integrity: sha512-hvtbGDCNcG2y4p3rKfJmrKLFFvwaBdyn9bqc05f5zquVSQwnE6GeTAqPFbLCdcKnjaF5TXhJ07syk50Guq5bPw==}
     peerDependencies:
-      pixi.js: ^8.23.0
+      pixi.js: ^8.24.0
 
   '@pixi/accessibility@5.3.12':
     resolution: {integrity: sha512-JnfII2VsIeIpvyn1VMNDlhhq5BzHwwHn8sMRKhS3kFyxn4CdP0E4Ktn3/QK0vmL9sHCeTlto5Ybj3uuoKZwCWg==}
@@ -5402,8 +5402,8 @@ packages:
   pixi.js@7.4.3:
     resolution: {integrity: sha512-uIWdH0EI2dVgNoqN9aFaHCmR0V65OEhMkXs2sek3c/QP2ItV6UoM+ouX9esSv3ibo20F+J5D1XwnQhUZI6wqeQ==}
 
-  pixi.js@8.23.0:
-    resolution: {integrity: sha512-RkWSwo+mAR0d7MKnJ20IjKkWGPdFh1C0adBRYYLa+SGdxTfbrr6RnQyZZRwjBaG/bDAIQqgBcTBbiNsN6iKFVQ==}
+  pixi.js@8.24.0:
+    resolution: {integrity: sha512-7RiwAqZAtePa9t52rQkeP/thD6uvfo+mN3/ysJAdTvfYmYhB9Oe7DtDrQ0CZrM03j4dVUC5UbI2VBtGFY1potw==}
 
   postcss@8.5.32:
     resolution: {integrity: sha512-LJlKCCAUFKOuZxipUdYw1NzIITEsPcgyOG9LkvRJvuKj/bRzbuRY0ARXvL0pWGpsZvn8jku+LMep2eU0seHp8g==}
@@ -6599,10 +6599,10 @@ snapshots:
 
   '@esotericsoftware/spine-core@4.3.13': {}
 
-  '@esotericsoftware/spine-pixi-v8@4.3.13(pixi.js@8.23.0)':
+  '@esotericsoftware/spine-pixi-v8@4.3.13(pixi.js@8.24.0)':
     dependencies:
       '@esotericsoftware/spine-canvas': 4.3.13
-      pixi.js: 8.23.0
+      pixi.js: 8.24.0
 
   '@exodus/bytes@1.16.0': {}
 
@@ -6841,10 +6841,10 @@ snapshots:
       '@pixi-spine/base': 4.0.6(@pixi/core@7.4.3)(@pixi/display@7.4.3(@pixi/core@7.4.3))(@pixi/graphics@7.4.3(@pixi/core@7.4.3)(@pixi/display@7.4.3(@pixi/core@7.4.3))(@pixi/sprite@7.4.3(@pixi/core@7.4.3)(@pixi/display@7.4.3(@pixi/core@7.4.3))))(@pixi/mesh-extras@7.4.3(@pixi/core@7.4.3)(@pixi/display@7.4.3(@pixi/core@7.4.3))(@pixi/mesh@7.4.3(@pixi/core@7.4.3)(@pixi/display@7.4.3(@pixi/core@7.4.3))))(@pixi/mesh@7.4.3(@pixi/core@7.4.3)(@pixi/display@7.4.3(@pixi/core@7.4.3)))(@pixi/sprite@7.4.3(@pixi/core@7.4.3)(@pixi/display@7.4.3(@pixi/core@7.4.3)))
       '@pixi/core': 7.4.3
 
-  '@pixi/3d@0.1.0(pixi.js@8.23.0)':
+  '@pixi/3d@0.2.1(pixi.js@8.24.0)':
     dependencies:
       meshoptimizer: 1.3.0
-      pixi.js: 8.23.0
+      pixi.js: 8.24.0
 
   '@pixi/accessibility@5.3.12':
     dependencies:
@@ -7758,12 +7758,12 @@ snapshots:
       '@pixi/sprite-tiling': 7.4.3(@pixi/core@7.4.3)(@pixi/display@7.4.3(@pixi/core@7.4.3))(@pixi/sprite@7.4.3(@pixi/core@7.4.3)(@pixi/display@7.4.3(@pixi/core@7.4.3)))
       '@pixi/text': 7.4.3(@pixi/core@7.4.3)(@pixi/display@7.4.3(@pixi/core@7.4.3))(@pixi/sprite@7.4.3(@pixi/core@7.4.3)(@pixi/display@7.4.3(@pixi/core@7.4.3)))
 
-  '@pixi/layout@3.2.1(@types/react@19.3.3)(pixi.js@8.23.0)(react@19.3.1)(yoga-layout@3.2.1)':
+  '@pixi/layout@3.2.1(@types/react@19.3.3)(pixi.js@8.24.0)(react@19.3.1)(yoga-layout@3.2.1)':
     dependencies:
-      pixi.js: 8.23.0
+      pixi.js: 8.24.0
       yoga-layout: 3.2.1
     optionalDependencies:
-      '@pixi/react': 8.0.5(@types/react@19.3.3)(pixi.js@8.23.0)(react@19.3.1)
+      '@pixi/react': 8.0.5(@types/react@19.3.3)(pixi.js@8.24.0)(react@19.3.1)
     transitivePeerDependencies:
       - '@types/react'
       - react
@@ -7946,10 +7946,10 @@ snapshots:
       '@pixi/graphics': 7.4.3(@pixi/core@7.4.3)(@pixi/display@7.4.3(@pixi/core@7.4.3))(@pixi/sprite@7.4.3(@pixi/core@7.4.3)(@pixi/display@7.4.3(@pixi/core@7.4.3)))
       '@pixi/text': 7.4.3(@pixi/core@7.4.3)(@pixi/display@7.4.3(@pixi/core@7.4.3))(@pixi/sprite@7.4.3(@pixi/core@7.4.3)(@pixi/display@7.4.3(@pixi/core@7.4.3)))
 
-  '@pixi/react@8.0.5(@types/react@19.3.3)(pixi.js@8.23.0)(react@19.3.1)':
+  '@pixi/react@8.0.5(@types/react@19.3.3)(pixi.js@8.24.0)(react@19.3.1)':
     dependencies:
       its-fine: 2.1.1(@types/react@19.3.3)(react@19.3.1)
-      pixi.js: 8.23.0
+      pixi.js: 8.24.0
       react: 19.3.1
       react-reconciler: 0.31.0(react@19.3.1)
     transitivePeerDependencies:
@@ -7988,9 +7988,9 @@ snapshots:
       '@pixi/assets': 7.4.3(@pixi/core@7.4.3)
       '@pixi/core': 7.4.3
 
-  '@pixi/sound@6.0.1(pixi.js@8.23.0)':
+  '@pixi/sound@6.0.1(pixi.js@8.24.0)':
     dependencies:
-      pixi.js: 8.23.0
+      pixi.js: 8.24.0
 
   '@pixi/sprite-animated@5.3.12':
     dependencies:
@@ -8169,9 +8169,9 @@ snapshots:
       '@pixi/core': 7.4.3
       '@pixi/display': 7.4.3(@pixi/core@7.4.3)
 
-  '@pixi/tilemap@5.0.2(pixi.js@8.23.0)':
+  '@pixi/tilemap@5.0.2(pixi.js@8.24.0)':
     dependencies:
-      pixi.js: 8.23.0
+      pixi.js: 8.24.0
 
   '@pixi/ui@1.2.4(c234e24745d2fa093925f358cff819e5)':
     dependencies:
@@ -8187,9 +8187,9 @@ snapshots:
       tweedle.js: 2.1.0
       typed-signals: 2.5.0
 
-  '@pixi/ui@2.4.1(pixi.js@8.23.0)':
+  '@pixi/ui@2.4.1(pixi.js@8.24.0)':
     dependencies:
-      pixi.js: 8.23.0
+      pixi.js: 8.24.0
       tweedle.js: 2.1.0
 
   '@pixi/utils@5.3.12':
@@ -10395,10 +10395,10 @@ snapshots:
       - '@pixi/filter-alpha'
       - '@pixi/filter-blur'
 
-  pixi-filters@6.1.5(pixi.js@8.23.0):
+  pixi-filters@6.1.5(pixi.js@8.24.0):
     dependencies:
       '@types/gradient-parser': 0.1.5
-      pixi.js: 8.23.0
+      pixi.js: 8.24.0
 
   pixi-gl-core@1.1.4: {}
 
@@ -10503,9 +10503,9 @@ snapshots:
       '@pixi/events': 7.4.3(@pixi/core@7.4.3)(@pixi/display@7.4.3(@pixi/core@7.4.3))
       '@pixi/math': 7.4.3
 
-  pixi-viewport@6.0.3(pixi.js@8.23.0):
+  pixi-viewport@6.0.3(pixi.js@8.24.0):
     dependencies:
-      pixi.js: 8.23.0
+      pixi.js: 8.24.0
 
   pixi.js@4.8.9:
     dependencies:
@@ -10630,7 +10630,7 @@ snapshots:
       - '@pixi/constants'
       - '@pixi/math'
 
-  pixi.js@8.23.0:
+  pixi.js@8.24.0:
     dependencies:
       '@types/earcut': 3.0.0
       '@webgpu/types': 0.1.74
