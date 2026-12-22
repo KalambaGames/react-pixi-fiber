@@ -1,5 +1,13 @@
 # @react-pixi-fiber/pixi3d-0
 
+## 2.0.0
+
+### Major Changes
+
+- [#439](https://github.com/KalambaGames/react-pixi-fiber/pull/439) [`e16a979`](https://github.com/KalambaGames/react-pixi-fiber/commit/e16a9792e5795f708a8f701cb2cec165e0f3fb5d) Thanks [@michalochman](https://github.com/michalochman)! - Support `@pixi/3d` 0.2. The adapter now needs `@pixi/3d` 0.2 or a later 0.2.x, with `pixi.js` 8.24 or newer.
+
+  New props: `renderOrder` and `layers` on `<Mesh3D>`, `<Sprite3D>` and `<ParticleContainer3D>`, `viewOffset` on `<Camera3D>`, and the constructor-only `renderPipeId` on every 3D node tag except `<BatchedMesh3D>` and `pipes` on `<View3D>`.
+
 ## 1.0.0
 
 ### Major Changes
